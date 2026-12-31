@@ -61,7 +61,7 @@ main{flex:1;min-height:0;display:flex}main>section{flex:1;display:flex;flex-dire
 #grid thead tr>:first-child{z-index:3}#grid tr>:first-child b{display:block;font:800 22px/1 "Sofia Sans Condensed",sans-serif}
 #grid tr.now>:first-child{background:var(--yel);color:#fff}
 #grid td{height:56px}#grid td button{display:block;width:100%;height:100%;min-height:56px;padding:3px 4px;font:600 15px/1.1 "Sofia Sans Condensed",sans-serif;overflow:hidden;text-overflow:ellipsis;color:var(--dim)}
-#grid td button.on{background:var(--blue);color:#fff}#grid td button.done{background:var(--past);color:var(--pastink)}
+#grid td small{display:block;font-weight:400;font-size:13px;margin-top:2px}#grid td button.on{background:var(--blue);color:#fff}#grid td button.done{background:var(--past);color:var(--pastink)}
 </style>
 <header><button id="n-wo"><svg viewBox="0 0 28 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M9 10h10M7 3v14M21 3v14M3 6.500v7M25 6.500v7"/></svg><span data-en="Exercises">Ασκήσεις</span></button><div class="mid2"><span class="logo" style="width:44px;height:44px"></span><h1 id="ttl">Πρόγραμμα</h1></div><button id="add" aria-label="Νέος πελάτης"><svg width="26" height="26" viewBox="0 0 26 26" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M13 3v20M3 13h20"/></svg></button></header>
 <p id="msg" role="status" hidden></p>
@@ -126,6 +126,8 @@ dialog label{display:block;margin-bottom:12px;font-weight:600}dialog label input
 .owe{color:var(--red)!important;font-weight:600}.bal{display:flex;justify-content:space-between;align-items:end;gap:12px;padding:12px;border-radius:10px;background:var(--soft)}.bal .num{font-size:38px}
 .led{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}.led th,.led td{text-align:right;padding:8px 0 8px 6px;border-bottom:1px solid var(--line);white-space:nowrap}.led thead th{font-size:14px;font-weight:400;color:var(--dim)}.led tr>:first-child{text-align:left;padding-left:0;font-weight:400}.led small{display:block;color:var(--dim);font-size:13px}
 .led button{font-weight:600;color:var(--link);text-decoration:underline;padding:0 0 0 8px}
+#pick .dels{margin-top:6px}#pick .foot{position:sticky;bottom:-20px;background:var(--bg);border-top:1px solid var(--line);margin:10px -16px -20px;padding:10px 16px 20px}#pick .foot .act{margin-top:8px}#cur{font-weight:600;font-size:18px;text-align:center}#pe2:empty{display:none}#pe2{text-align:center}
+#plist li{display:flex;align-items:center;gap:10px}#plist li button{flex:1;justify-content:flex-start}#plist li button span{color:inherit;white-space:normal}#plist i{flex:none;width:26px;height:26px;border:2px solid var(--bar);border-radius:8px;display:grid;place-items:center;font:800 16px/1 sans-serif;color:#fff}#plist .on i{background:var(--link);border-color:var(--link)}#plist .on button{font-weight:600}#plist label{margin:0;display:flex;align-items:center;gap:5px;flex:none}#plist label input{width:78px;min-height:44px;margin:0;text-align:right;padding:6px 8px}
 fieldset{border:0;padding:0;margin:4px 0 12px}legend{padding:0;font-weight:600;margin-bottom:6px}.rep{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.rep button{background:var(--soft);border-radius:10px;font-weight:600;font-size:15px;padding:4px 2px;line-height:1.15}.rep button[aria-pressed=true]{background:var(--blue);color:#fff}
 .act{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}.act button{flex:1 1 auto;padding:10px 14px;border-radius:10px}.sec{background:var(--soft);font-weight:600}.del{color:var(--red);font-weight:600}.err{color:var(--red);min-height:1.4em}
 </style>
@@ -142,8 +144,8 @@ fieldset{border:0;padding:0;margin:4px 0 12px}legend{padding:0;font-weight:600;m
 <p id="fh" class="note" style="margin:0" hidden>Αν αλλάξεις την τιμή, ισχύει για τα επόμενα ραντεβού. Τα περασμένα μένουν με την παλιά.</p>
 <p id="fe" class="err" role="alert"></p>
 <div class="act"><button type="button" id="fd" class="del">Διαγραφή</button><button type="button" id="fc" class="sec">Άκυρο</button><button class="main">Αποθήκευση</button></div></form></dialog>
-<dialog id="pick" aria-labelledby="pt"><h2 id="pt"></h2><fieldset><legend>Επανάληψη, ίδια μέρα και ώρα</legend><div class="rep" id="rep"></div></fieldset><p id="cur"></p><input id="pq" type="search" placeholder="Αναζήτηση πελάτη" aria-label="Αναζήτηση πελάτη"><ul id="plist" class="rows"></ul>
-<div class="act"><button id="px" class="del">Αφαίρεση ραντεβού</button><button id="pxx" class="del"></button><button id="pc" class="sec">Κλείσιμο</button><button id="pn" class="main">Νέος πελάτης</button></div></dialog>
+<dialog id="pick" aria-labelledby="pt"><h2 id="pt"></h2><fieldset><legend>Επανάληψη, ίδια μέρα και ώρα</legend><div class="rep" id="rep"></div></fieldset><input id="pq" type="search" placeholder="Αναζήτηση πελάτη" aria-label="Αναζήτηση πελάτη"><ul id="plist" class="rows"></ul>
+<button id="pn" class="sec full" style="border-radius:10px;margin-top:10px">+ Νέος πελάτης</button><div class="act dels"><button id="px" class="del">Αφαίρεση ραντεβού</button><button id="pxx" class="del"></button></div><div class="foot"><p id="cur" aria-live="polite"></p><p id="pe2" class="err" role="alert"></p><div class="act"><button id="pc" class="sec">Άκυρο</button><button id="ps" class="main">Αποθήκευση</button></div></div></dialog>
 
 <style>
 #lift{width:100%;height:auto;display:block;margin:4px 0}#lift rect{transition:opacity .3s,transform .45s cubic-bezier(.2,1.5,.4,1);transition-delay:calc(var(--n)*70ms)}#lift .no{opacity:0}
@@ -203,7 +205,7 @@ fieldset{border:0;padding:0;margin:4px 0 12px}legend{padding:0;font-weight:600;m
 <p id="ye" class="err" role="alert"></p><div class="act"><button type="button" id="yx" class="del">Διαγραφή</button><button type="button" id="yc" class="sec">Άκυρο</button><button class="main">Αποθήκευση</button></div></form></dialog>
 
 <dialog id="inst" aria-labelledby="ih"><h2 id="ih">Πρώτα βάλ’ την στο κινητό</h2><ol style="padding-left:22px;margin:0 0 12px"><li>Πάτησε το κουμπί Κοινοποίηση του Safari (τετράγωνο με βέλος προς τα πάνω). Αν δεν το βλέπεις, είναι μέσα στις τρεις τελείες.</li><li>Διάλεξε «Προσθήκη στην οθόνη Αφετηρίας».</li><li>Άνοιξε την εφαρμογή από το νέο εικονίδιο.</li></ol><p class="note" style="margin:0">Βάλε πελάτες μόνο από το εικονίδιο. Ό,τι γράψεις εδώ, στο Safari, δεν μεταφέρεται εκεί.</p>
-<h2 style="font-size:20px;margin:18px 0 6px">Ειδοποίηση κάθε πρωί</h2><p class="note" style="margin:0 0 8px">Διάλεξε ώρα και πάτησε προσθήκη στο Ημερολόγιο. Θα χτυπά Δευτέρα έως Σάββατο για να δεις το πρόγραμμά σου.</p><div id="alarms"></div><div class="act"><button id="ix" class="sec">Μόνο για δοκιμή εδώ</button></div></dialog>
+<details style="margin-top:14px"><summary style="min-height:44px;padding:10px 0;font-weight:600;color:var(--link)">Προαιρετικά: ειδοποίηση κάθε πρωί</summary><p class="note" style="margin:0 0 8px">Διάλεξε ώρα και πάτησε προσθήκη στο Ημερολόγιο. Θα χτυπά Δευτέρα έως Σάββατο για να δεις το πρόγραμμά σου.</p><div id="alarms"></div></details><div class="act"><button id="ix" class="sec">Μόνο για δοκιμή εδώ</button></div></dialog>
 
 <script>{
 const $=i=>document.getElementById(i),p2=n=>String(n).padStart(2,'0');
@@ -216,7 +218,7 @@ const TT={week:'Πρόγραμμα',cli:'Πελάτες',fin:'Οικονομικ
 const ym=d=>d.getFullYear()+'-'+p2(d.getMonth()+1);
 const span=(a,b=a+1)=>p2(a)+':00–'+p2(b)+':00';
 const hrs=n=>n+(n===1?' ώρα':' ώρες');
-// clients: {id:{last,first,rate,gone}}   months: {"2026-12":{"31-07":{c:πελάτης,r:τιμή}|null}}
+// clients: {id:{last,first,rate,gone}}   months: {"2026-12":{"31-07":{g:[{c:πελάτης,r:τιμή},…]}|null}}, παλιά μορφή με έναν: {c,r}
 // works: {πελάτης ή 'genika':{d:{1:[{g:ομάδα,e:άσκηση,s:σετ,r:επαναλήψεις,n:σχόλιο}]}}, dikes:{x:{ομάδα:[ασκήσεις]}}}
 // pays: {πελάτης:{id:{d:'2026-12-31',a:ποσό}|null}}
 let clients={},months={},pays={},works={},wc='genika',wd=1,card=null,pid=null,rep=1,store=null,tab='week',wk=0,mo=0,view='w',pm=0,edit=null,slot=null,formOpen=false,sure=false;
@@ -257,7 +259,10 @@ async function save(f){
 const active=()=>Object.entries(clients).filter(([,c])=>!c.gone).sort((a,b)=>(a[1].last+' '+a[1].first).localeCompare(b[1].last+' '+b[1].first,'el'));
 const full=c=>c?(c.last+' '+c.first).trim():'Άγνωστος';
 const short=c=>!c?'—':c.first?c.first+(c.last?' '+c.last[0]+'.':''):c.last;
-function all(){const o=[];for(const m in months)for(const k in months[m]){const v=months[m][k];if(!v)continue;const [Y,Mo]=m.split('-').map(Number),[d,h]=k.split('-').map(Number);o.push({...v,m,k,Y,d,at:new Date(Y,Mo-1,d,h)})}return o}
+const inSlot=v=>!v?[]:v.g||[{c:v.c,r:v.r}],cell=l=>l.length?{g:l.map(({c,r})=>({c,r}))}:null;
+const firstN=c=>c?.first||short(c),slotName=l=>!l.length?'':l.length===1?short(clients[l[0].c]):l.length===2?l.map(x=>firstN(clients[x.c])).join(', '):firstN(clients[l[0].c])+' +'+(l.length-1);
+const hoursOf=a=>new Set(a.map(b=>b.m+b.k)).size,people=n=>n+(n===1?' άτομο':' άτομα');
+function all(){const o=[];for(const m in months)for(const k in months[m]){const v=inSlot(months[m][k]);if(!v.length)continue;const [Y,Mo]=m.split('-').map(Number),[d,h]=k.split('-').map(Number);for(const x of v)o.push({c:x.c,r:x.r,m,k,Y,d,at:new Date(Y,Mo-1,d,h)})}return o}
 const cents=x=>Math.round(x*100)/100,iso=d=>ym(d)+'-'+p2(d.getDate()),dmy=t=>{const [y,m,d]=t.split('-');return +d+'/'+ +m+'/'+y.slice(2)};
 const payList=id=>Object.entries(pays[id]||{}).filter(x=>x[1]).map(([k,v])=>({k,...v}));
 function balances(){const n=new Date(),o={};for(const b of all())if(b.at<=n)o[b.c]=(o[b.c]||0)+b.r;for(const c in pays)for(const p of payList(c))o[c]=(o[c]||0)-p.a;for(const c in o)o[c]=cents(o[c]);return o}
@@ -556,12 +561,12 @@ const dayList=o=>{const n=new Date(),k=new Date(n.getFullYear(),n.getMonth(),n.g
 function drawDay(){
   const n=new Date(),d=new Date(n.getFullYear(),n.getMonth(),n.getDate()+dOff),l=dayList(dOff),H=n.getHours(),bal=balances();
   $('dh').textContent=(dOff?'Αύριο, ':H<12?'Καλημέρα! ':H<18?'Καλό απόγευμα! ':'Καλησπέρα! ')+DL[d.getDay()]+' '+d.getDate()+'/'+(d.getMonth()+1);
-  $('dsum').textContent=l.length?l.length+' ραντεβού, '+eur(cents(l.reduce((a,b)=>a+b.r,0)))+'. Πρώτο στις '+p2(l[0].at.getHours())+':00, τέλος στις '+p2(l.at(-1).at.getHours()+1)+':00.':dOff?'Δεν έχεις ραντεβού αύριο.':'Δεν έχεις ραντεβού σήμερα. Ξεκουράσου!';
+  $('dsum').textContent=l.length?hoursOf(l)+' ραντεβού, '+(l.length>hoursOf(l)?people(l.length)+', ':'')+eur(cents(l.reduce((a,b)=>a+b.r,0)))+'. Πρώτο στις '+p2(l[0].at.getHours())+':00, τέλος στις '+p2(l.at(-1).at.getHours()+1)+':00.':dOff?'Δεν έχεις ραντεβού αύριο.':'Δεν έχεις ραντεβού σήμερα. Ξεκουράσου!';
   $('d0').setAttribute('aria-pressed',!dOff);$('d1').setAttribute('aria-pressed',!!dOff);
-  let nx=false,prev=null;
-  $('dl').innerHTML=l.map(b=>{const h=b.at.getHours(),end=new Date(d.getFullYear(),d.getMonth(),d.getDate(),h+1),over=end<=n,now=b.at<=n&&!over,next=!over&&!nx&&!dOff;if(next)nx=true;
+  let nx=null,prev=null;
+  $('dl').innerHTML=l.map(b=>{const h=b.at.getHours(),end=new Date(d.getFullYear(),d.getMonth(),d.getDate(),h+1),over=end<=n,now=b.at<=n&&!over,next=!over&&!dOff&&(nx===null||nx===h),same=prev===h+1;if(next)nx=h;
     const g=prev!==null&&h>prev?`<div class="gap">Κενό ${span(prev,h)}</div>`:'';prev=h+1;const o=bal[b.c]||0;
-    return g+`<div class="${over?'gone':next?'nx':''}"><span class="t">${span(h)}</span><button class="n" data-c="${esc(b.c)}">${esc(full(clients[b.c]))}${now?'<small>Τώρα</small>':next?'<small>Επόμενο</small>':''}${o>0?`<small>Οφείλει ${esc(eur(o))}</small>`:''}</button>${b.at>n?`<button class="rm" data-h="${h}" aria-label="Υπενθύμιση σε ${esc(full(clients[b.c]))}">Υπενθύμιση</button>`:'<span></span>'}</div>`}).join('');
+    return g+`<div class="${over?'gone':next?'nx':''}"><span class="t">${same?'':span(h)}</span><button class="n" data-c="${esc(b.c)}">${esc(full(clients[b.c]))}${same?'':now?'<small>Τώρα</small>':next?'<small>Επόμενο</small>':''}${o>0?`<small>Οφείλει ${esc(eur(o))}</small>`:''}</button>${b.at>n?`<button class="rm" data-h="${h}" aria-label="Υπενθύμιση σε ${esc(full(clients[b.c]))}">Υπενθύμιση</button>`:'<span></span>'}</div>`}).join('');
 }
 function openDay(o=0){dOff=o;$('dm').textContent='';drawDay();if(!$('day').open)$('day').showModal();$('day').scrollTop=0}
 $('myday').onclick=()=>openDay(0);$('dx').onclick=()=>$('day').close();$('day').onclick=e=>{if(e.target===$('day'))$('day').close()};
@@ -632,7 +637,7 @@ function drawMonth(){
   $('wl').textContent=MON[f.getMonth()]+' '+f.getFullYear();
   $('cal').innerHTML=[1,2,3,4,5,6,0].map(i=>`<b>${DAYS[i]}</b>`).join('')+Array.from({length:rows*7},(_,i)=>{
     const d=new Date(s.getFullYear(),s.getMonth(),s.getDate()+i),o=months[ym(d)]||{},l=HOURS.map(h=>[h,o[p2(d.getDate())+'-'+p2(h)]]).filter(x=>x[1]),show=l.length>3?2:3;
-    return `<button data-t="${d.getTime()}" class="${d.getMonth()!==f.getMonth()?'out ':''}${d.toDateString()===n.toDateString()?'now':''}" aria-label="${DAYS[d.getDay()]} ${d.getDate()}/${d.getMonth()+1}, ${l.length} ραντεβού"><u>${d.getDate()}</u>${l.slice(0,show).map(([h,v])=>`<span class="${new Date(d.getFullYear(),d.getMonth(),d.getDate(),h)<=n?'done':''}">${esc(clients[v.c]?.first||short(clients[v.c]))}</span>`).join('')}${l.length>show?`<small>+${l.length-show}</small>`:''}</button>`}).join('');
+    return `<button data-t="${d.getTime()}" class="${d.getMonth()!==f.getMonth()?'out ':''}${d.toDateString()===n.toDateString()?'now':''}" aria-label="${DAYS[d.getDay()]} ${d.getDate()}/${d.getMonth()+1}, ${l.length} ραντεβού"><u>${d.getDate()}</u>${l.slice(0,show).map(([h,v])=>`<span class="${new Date(d.getFullYear(),d.getMonth(),d.getDate(),h)<=n?'done':''}">${esc(inSlot(v).length>1?slotName(inSlot(v)):firstN(clients[inSlot(v)[0].c]))}</span>`).join('')}${l.length>show?`<small>+${l.length-show}</small>`:''}</button>`}).join('');
 }
 function drawWeek(){
   drawFree();const m=view==='m';$('grid').hidden=m;$('cal').hidden=!m;$('vw').setAttribute('aria-pressed',!m);$('vm').setAttribute('aria-pressed',m);
@@ -641,8 +646,8 @@ function drawWeek(){
   const ds=DAYS.map((_,i)=>new Date(mon.getFullYear(),mon.getMonth(),mon.getDate()+i)),f=d=>d.getDate()+'/'+(d.getMonth()+1);
   $('wl').textContent=(wk===0?'Αυτή η εβδομάδα, ':'')+f(ds[0])+' – '+f(ds[6]);
   $('grid').innerHTML='<table><thead><tr><th></th>'+HOURS.map(h=>`<th scope="col">${span(h)}</th>`).join('')+'</tr></thead><tbody>'+ds.map(d=>`<tr class="${d.toDateString()===n.toDateString()?'now':''}"><th scope="row">${DAYS[d.getDay()]}<b>${d.getDate()}</b></th>`+HOURS.map(h=>{
-    const k=p2(d.getDate())+'-'+p2(h),v=months[ym(d)]?.[k],past=new Date(d.getFullYear(),d.getMonth(),d.getDate(),h)<=n,nm=v?short(clients[v.c]):'';
-    return `<td><button data-m="${ym(d)}" data-k="${k}" class="${v?(past?'done':'on'):''}" aria-label="${DAYS[d.getDay()]} ${f(d)} ${span(h)} ${esc(nm||'κενό')}">${esc(nm)}</button></td>`}).join('')+'</tr>').join('')+'</tbody></table>';
+    const k=p2(d.getDate())+'-'+p2(h),v=inSlot(months[ym(d)]?.[k]),past=new Date(d.getFullYear(),d.getMonth(),d.getDate(),h)<=n,nm=slotName(v);
+    return `<td><button data-m="${ym(d)}" data-k="${k}" class="${v.length?(past?'done':'on'):''}" aria-label="${DAYS[d.getDay()]} ${f(d)} ${span(h)} ${esc(v.map(x=>full(clients[x.c])).join(', ')||'κενό')}">${esc(nm)}${v.length>1?`<small>${people(v.length)}</small>`:''}</button></td>`}).join('')+'</tr>').join('')+'</tbody></table>';
 }
 function drawCli(){$('clist').innerHTML=listHtml($('q').value,balances())}
 function drawFin(){
@@ -654,7 +659,7 @@ function drawFin(){
   $('ml').textContent=MON[md.getMonth()]+' '+md.getFullYear();
   const bs=all().filter(b=>!who||b.c===who),done=bs.filter(b=>b.at<=n),sum=a=>a.reduce((s,b)=>s+b.r,0);
   const fut=bs.filter(b=>b.at>n),mon=b=>b.m===m,today=b=>b.at.toDateString()===n.toDateString(),inM=done.filter(mon),next=fut.filter(mon);
-  $('big').textContent=eur(sum(inM));$('h1').textContent=hrs(inM.length);$('big2').textContent=eur(sum(next));$('h2').textContent=hrs(next.length);
+  $('big').textContent=eur(sum(inM));$('h1').textContent=hrs(hoursOf(inM));$('big2').textContent=eur(sum(next));$('h2').textContent=hrs(hoursOf(next));
   const row=(l,f)=>`<tr><th scope="row">${esc(l)}</th><td>${esc(eur(sum(done.filter(f))))}</td><td>${esc(eur(sum(fut.filter(f))))}</td></tr>`;
   $('tots').innerHTML=row(MON[md.getMonth()],mon)+row('Έτος '+md.getFullYear(),b=>b.Y===md.getFullYear())+row('Συνολικά',()=>true);
   const Y=md.getFullYear(),yr=MON.map((_,i)=>{const k=Y+'-'+p2(i+1);return{d:sum(done.filter(b=>b.m===k)),u:sum(fut.filter(b=>b.m===k))}}),tot=yr.map(x=>x.d+x.u),top=Math.max(...tot),sel=md.getMonth(),best=tot.indexOf(top);
@@ -663,7 +668,7 @@ function drawFin(){
     return `<button data-i="${i}" aria-pressed="${i===sel}" aria-label="${MON[i]}: πραγματοποιημένα ${esc(eur(x.d))}, μελλοντικά ${esc(eur(x.u))}">${lab?`<em>${esc(eur(Math.round(tot[i])))}</em>`:''}${x.u?`<i class="u top" style="height:${px(x.u)}px"></i>`:''}${x.d?`<i class="d${x.u?'':' top'}" style="height:${px(x.d)}px"></i>`:''}<span>${MON[i].slice(0,i===4||i===5||i===6?4:3).replace('Μάιο','Μάι').replace('Ιούν','Ιουν').replace('Ιούλ','Ιουλ')}</span></button>`}).join('');
   const days=(a,dir)=>{const g={};for(const b of a)(g[b.d]??=[]).push(b);return Object.entries(g).map(([d,v])=>({d:+d,v,s:sum(v)})).sort((x,y)=>dir*(x.d-y.d))};
   const g1=days(inM,-1),g2=days(next,1),mx=Math.max(1,...g1.map(x=>x.s),...g2.map(x=>x.s));
-  const bars=(g,c,none)=>g.map(x=>`<div class="bar ${c||(today(x.v[0])?'t':'')}"><span>${DAYS[x.v[0].at.getDay()]} ${x.d}/${md.getMonth()+1}</span><span><i style="width:${x.s/mx*100}%"></i></span><b>${esc(eur(x.s))} <small>${x.v.length} ώρ.</small></b></div>`).join('')||`<p class="empty" style="padding:8px 0">${none}</p>`;
+  const bars=(g,c,none)=>g.map(x=>`<div class="bar ${c||(today(x.v[0])?'t':'')}"><span>${DAYS[x.v[0].at.getDay()]} ${x.d}/${md.getMonth()+1}</span><span><i style="width:${x.s/mx*100}%"></i></span><b>${esc(eur(x.s))} <small>${hoursOf(x.v)} ώρ.</small></b></div>`).join('')||`<p class="empty" style="padding:8px 0">${none}</p>`;
   $('days').innerHTML=bars(g1,'','Δεν υπάρχουν πραγματοποιημένα αυτόν τον μήνα.');$('days2').innerHTML=bars(g2,'n','Δεν υπάρχουν μελλοντικά αυτόν τον μήνα.');
   const ids=[...new Set([...inM,...next].map(b=>b.c))].map(id=>[id,sum(inM.filter(b=>b.c===id)),sum(next.filter(b=>b.c===id))]).sort((x,y)=>y[1]+y[2]-x[1]-x[2]);
   const ps=Object.keys(pays).filter(c=>!who||c===who).flatMap(payList),got=f=>eur(cents(ps.filter(f).reduce((a,p)=>a+p.a,0))),line=(l,f)=>`<tr><th scope="row">${esc(l)}</th><td>${esc(got(f))}</td></tr>`;
@@ -678,7 +683,7 @@ function draw(){
   $('ttl').textContent=TT[tab];({week:drawWeek,cli:drawCli,fin:drawFin,wo:drawWo})[tab]();
   if($('day').open)drawDay();
   if($('card').open)drawCard();
-  if($('pick').open)$('plist').innerHTML=listHtml($('pq').value);
+  if($('pick').open&&!$('plist').contains(document.activeElement))drawPick();
 }
 function scrollNow(){const g=$('grid');g.scrollLeft=Math.max(0,(Math.min(new Date().getHours(),20)-8)*88)}
 
@@ -699,15 +704,15 @@ $('f').onsubmit=e=>{e.preventDefault();once(async()=>{
   const old=clients[edit],id=edit||'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),s=slot;let skip=[];
   const ok=await save(async()=>{
     await store.client(id,{last,first,rate});
-    if(old&&old.rate!==rate){const g=later(id);for(const m in g)await store.slots(m,Object.fromEntries(g[m].map(b=>[b.k,{c:id,r:rate}])))}
-    if(!old&&s)skip=await book(s,{c:id,r:rate},rep);
+    if(old&&old.rate!==rate){const g=later(id);for(const m in g)await store.slots(m,Object.fromEntries(g[m].map(b=>[b.k,cell(inSlot(months[m][b.k]).map(x=>x.c===id&&x.r===old.rate?{c:id,r:rate}:x))])))}
+    if(!old&&s)skip=await book(s,[...picked(),{c:id,r:rate}],rep);
   });
   if(!ok){$('fe').textContent=$('msg').textContent;return}
   slot=null;$('form').close();told(skip);
 })};
 $('fd').onclick=()=>once(async()=>{
   if(!sure){sure=true;$('fd').textContent='Ναι, διαγραφή';$('fe').textContent='Θα σβηστούν και τα επόμενα ραντεβού του. Τα έσοδα που έχουν γίνει μένουν. Μετρήσεις, φωτογραφίες και εξετάσεις σβήνονται οριστικά.'+((balances()[edit]||0)>0?' Προσοχή: οφείλει '+eur(balances()[edit])+'.':'');return}
-  const id=edit,c=clients[id],ok=await save(async()=>{const g=later(id);for(const m in g)await store.slots(m,Object.fromEntries(g[m].map(b=>[b.k,null])));await store.client(id,{...c,gone:true});await wipeGo(id)});
+  const id=edit,c=clients[id],ok=await save(async()=>{const g=later(id);for(const m in g)await store.slots(m,Object.fromEntries(g[m].map(b=>[b.k,cell(inSlot(months[m][b.k]).filter(x=>x.c!==id))])));await store.client(id,{...c,gone:true});await wipeGo(id)});
   if(ok){$('form').close();if($('card').open)$('card').close()}else $('fe').textContent=$('msg').textContent;
 });
 $('fc').onclick=()=>{slot=null;$('form').close()};$('form').oncancel=()=>{slot=null};
@@ -886,29 +891,41 @@ $('yx').onclick=()=>once(async()=>{if(!sure){sure=true;$('yx').textContent='Να
 
 /* ---------- ραντεβού ---------- */
 const at=s=>{const [Y,M]=s.m.split('-').map(Number),[d,h]=s.k.split('-').map(Number);return new Date(Y,M-1,d,h)};
-async function book(s,v,n){ // κλείνει n εβδομάδες, χωρίς να πειράζει ώρες άλλων πελατών
-  const g={},skip=[],a=at(s);
-  for(let i=0;i<n;i++){const d=new Date(a.getFullYear(),a.getMonth(),a.getDate()+7*i,a.getHours()),m=ym(d),k=p2(d.getDate())+'-'+p2(d.getHours()),o=months[m]?.[k];
-    if(i&&o){if(o.c!==v.c)skip.push(d);continue}(g[m]??={})[k]=v}
+// sel: ποιοι είναι επιλεγμένοι και με τι τιμή, όπως τη γράφει ο χρήστης
+let sel=new Map();
+const picked=()=>[...sel].map(([c,r])=>({c,r:money(r)??clients[c]?.rate??0}));
+async function book(s,l,n){ // γράφει την ομάδα για n εβδομάδες, χωρίς να πειράζει ώρες άλλων πελατών
+  const g={},skip=[],a=at(s),ids=new Set(l.map(x=>x.c)),out=new Set(inSlot(months[s.m]?.[s.k]).map(x=>x.c).filter(c=>!ids.has(c)));
+  for(let i=0;i<n;i++){const d=new Date(a.getFullYear(),a.getMonth(),a.getDate()+7*i,a.getHours()),m=ym(d),k=p2(d.getDate())+'-'+p2(d.getHours()),o=inSlot(months[m]?.[k]);
+    if(i&&o.some(x=>!ids.has(x.c)&&!out.has(x.c))){skip.push(d);continue}
+    if(l.length||o.length)(g[m]??={})[k]=cell(l)}
   for(const m in g)await store.slots(m,g[m]);
   return skip;
 }
-const told=skip=>{if(skip.length)toast('Δεν κλείστηκαν, γιατί υπάρχει άλλος πελάτης: '+skip.map(d=>d.getDate()+'/'+(d.getMonth()+1)).join(', '))};
-const chain=()=>{const a=at(slot),c=months[slot.m]?.[slot.k]?.c;return all().filter(b=>b.c===c&&b.at>=a&&b.at.getDay()===a.getDay()&&b.at.getHours()===a.getHours())};
+const told=skip=>{if(skip.length)toast('Δεν άλλαξαν, γιατί υπάρχει άλλος πελάτης: '+skip.map(d=>d.getDate()+'/'+(d.getMonth()+1)).join(', '))};
+const chain=()=>{const a=at(slot),ids=new Set(inSlot(months[slot.m]?.[slot.k]).map(x=>x.c));return all().filter(b=>ids.has(b.c)&&b.at>=a&&b.at.getDay()===a.getDay()&&b.at.getHours()===a.getHours())};
 const drawRep=()=>{$('rep').innerHTML=[1,4,8,12].map(i=>`<button data-r="${i}" aria-pressed="${i===rep}">${i===1?'Μία φορά':i+' εβδ.'}</button>`).join('')};
 $('rep').onclick=e=>{const b=e.target.closest('button');if(b){rep=+b.dataset.r;drawRep()}};
 $('grid').onclick=e=>{const b=e.target.closest('button');if(b)openPick(b.dataset.m,b.dataset.k)};
 function openPick(mm,kk){
-  slot={m:mm,k:kk};const [d,h]=slot.k.split('-').map(Number),[Y,M]=slot.m.split('-').map(Number),v=months[slot.m]?.[slot.k];
+  slot={m:mm,k:kk};const [d,h]=slot.k.split('-').map(Number),[Y,M]=slot.m.split('-').map(Number),v=inSlot(months[slot.m]?.[slot.k]);
   $('pt').textContent=DAYS[new Date(Y,M-1,d).getDay()]+' '+d+'/'+M+', '+span(h);
-  $('cur').textContent=v?'Κλεισμένο: '+full(clients[v.c])+'. Διάλεξε άλλον για αλλαγή.':'Διάλεξε πελάτη';
-  rep=1;drawRep();const ch=v?chain().length:0;$('px').hidden=!v;$('pxx').hidden=ch<2;$('pxx').textContent='Και τα επόμενα ('+(ch-1)+')';$('pq').value='';$('pq').hidden=active().length<8;$('plist').innerHTML=listHtml('');$('pick').showModal()}
-const setSlot=f=>once(async()=>{let skip=[];if(await save(async()=>{skip=await f(slot)||[]})){slot=null;$('pick').close();told(skip)}else $('cur').textContent=$('msg').textContent});
-$('plist').onclick=e=>{const id=e.target.closest('button')?.dataset.id;if(id)setSlot(s=>book(s,{c:id,r:clients[id].rate},rep))};
+  sel=new Map(v.map(x=>[x.c,String(x.r).replace('.',',')]));
+  rep=1;drawRep();const ch=v.length?hoursOf(chain()):0;$('px').hidden=!v.length;$('pxx').hidden=ch<2;$('pxx').textContent='Και τα επόμενα ('+(ch-1)+')';$('pq').value='';$('pq').hidden=active().length<8;$('pe2').textContent='';drawPick();$('pick').showModal();$('pick').scrollTop=0}
+function drawPick(){
+  const t=norm($('pq').value.trim()),extra=[...sel.keys()].filter(c=>clients[c]?.gone).map(c=>[c,clients[c]]),l=[...extra,...active()].filter(([id,c])=>sel.has(id)||norm(full(c)+' '+c.first+' '+c.last).includes(t));
+  $('plist').innerHTML=l.map(([id,c])=>{const on=sel.has(id);return `<li class="${on?'on':''}"><button data-id="${esc(id)}" aria-pressed="${on}"><i aria-hidden="true">${on?'✓':''}</i><span>${esc(full(c))}</span></button>${on?`<label><input data-r="${esc(id)}" id="pr_${esc(id)}" inputmode="decimal" autocomplete="off" maxlength="7" value="${esc(sel.get(id))}" aria-label="Τιμή για ${esc(full(c))}"> €</label>`:`<span>${esc(eur(c.rate))}</span>`}</li>`}).join('')||`<li class="empty">${active().length?'Δεν βρέθηκε πελάτης.':'Δεν υπάρχουν πελάτες ακόμη. Πάτησε «Νέος πελάτης».'}</li>`;
+  drawSum();
+}
+function drawSum(){const l=picked();$('cur').textContent=l.length?people(l.length)+', σύνολο '+eur(cents(l.reduce((a,x)=>a+x.r,0))):'Διάλεξε έναν ή περισσότερους';$('ps').hidden=!l.length&&!inSlot(months[slot?.m]?.[slot?.k]).length}
+const setSlot=f=>once(async()=>{let skip=[];if(await save(async()=>{skip=await f(slot)||[]})){slot=null;$('pick').close();told(skip)}else $('pe2').textContent=$('msg').textContent});
+$('plist').onclick=e=>{const id=e.target.closest('button')?.dataset.id;if(!id)return;sel.has(id)?sel.delete(id):sel.set(id,String(clients[id].rate).replace('.',','));$('pe2').textContent='';drawPick()};
+$('plist').oninput=e=>{if(e.target.dataset.r){sel.set(e.target.dataset.r,e.target.value);drawSum()}};
+$('ps').onclick=()=>{for(const [c,t] of sel)if(money(t)===null){$('pe2').textContent=full(clients[c])+': γράψε την τιμή, π.χ. 25 ή 22,50.';return}setSlot(s=>book(s,picked(),rep))};
 $('px').onclick=()=>setSlot(async s=>{await store.slots(s.m,{[s.k]:null})});
-$('pxx').onclick=()=>setSlot(async()=>{const g={};for(const b of chain())(g[b.m]??={})[b.k]=null;for(const m in g)await store.slots(m,g[m])});$('pc').onclick=()=>$('pick').close();
+$('pxx').onclick=()=>setSlot(async()=>{const ch=chain(),ids=new Set(ch.map(b=>b.c)),g={};for(const b of ch)(g[b.m]??={})[b.k]=cell(inSlot(months[b.m][b.k]).filter(x=>!ids.has(x.c)));for(const m in g)await store.slots(m,g[m])});$('pc').onclick=()=>$('pick').close();
 $('pn').onclick=()=>{$('pick').close();openForm(null)};
-$('pq').oninput=()=>{$('plist').innerHTML=listHtml($('pq').value)};
+$('pq').oninput=drawPick;
 for(const d of['form','pick'])$(d).addEventListener('click',e=>{if(e.target===$(d)&&d==='pick')$(d).close()});
 
 /* ---------- πλοήγηση ---------- */
@@ -965,12 +982,12 @@ function backup(){
 /* ---------- εκκίνηση ---------- */
 const hide=()=>{$('splash').classList.add('off');setTimeout(morning,350)};$('splash').onclick=hide;
 const hot=window.claude?.hot;
-hot?.snapshot(()=>({tab,wc,wd,wk,mo,view,pm,slot,rep,card:$('card').open?card:null,ktab,gtab,gm:$('gmd').open?{gid,v:{d:$('gd').value,n:$('gn').value,v:Object.fromEntries(Object.keys(MT).map(k=>[k,$('g_'+k).value]))}}:null,pr:$('prd').open?{prId,v:['rg','re','ro','rk','rr','rn','rd'].map(i=>$(i).value)}:null,pay:$('pay').open?{pid,v:[$('ya').value,$('yd').value]}:null,form:$('form').open?{edit,v:['ln','fn','rt'].map(i=>$(i).value)}:null}));
+hot?.snapshot(()=>({tab,wc,wd,wk,mo,view,pm,slot,rep,sel:[...sel],card:$('card').open?card:null,ktab,gtab,gm:$('gmd').open?{gid,v:{d:$('gd').value,n:$('gn').value,v:Object.fromEntries(Object.keys(MT).map(k=>[k,$('g_'+k).value]))}}:null,pr:$('prd').open?{prId,v:['rg','re','ro','rk','rr','rn','rd'].map(i=>$(i).value)}:null,pay:$('pay').open?{pid,v:[$('ya').value,$('yd').value]}:null,form:$('form').open?{edit,v:['ln','fn','rt'].map(i=>$(i).value)}:null}));
 function start(s={}){
   if(s?.tab){tab=s.tab;wc=s.wc||wc;wd=s.wd??wd;wk=s.wk;mo=s.mo;view=s.view||'w';pm=s.pm||0;hide()}else setTimeout(hide,2600);
   applyLang();draw();scrollNow();
   if(s?.card){openCard(s.card);ktab=s.ktab||0;gtab=s.gtab||0;drawCard();if(s.gm)openGm(s.gm.gid,s.gm.v);if(s.pr)openPr(s.pr.prId,s.pr.v);if(s.pay)openPay(s.pay.pid,s.pay.v)}
-  if(s?.form){slot=s.slot;rep=s.rep||1;openForm(s.form.edit,s.form.v)}
+  if(s?.form){slot=s.slot;rep=s.rep||1;sel=new Map(s.sel||[]);openForm(s.form.edit,s.form.v)}
 }
 hot?.ready?hot.ready(start):start(hot?.data??{});
 if(window.claude?.use){
